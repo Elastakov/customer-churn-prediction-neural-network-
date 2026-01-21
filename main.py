@@ -37,7 +37,7 @@ from keras.layers import Dense,Activation,Input
 print(keras.__version__)
 
 #Read our data
-train_data=pd.read_csv('Churn Modeling.csv')
+train_data=pd.read_csv('ChurnModeling.csv')
 print(train_data.describe)
 #checking missing values
 print(train_data.isnull().sum())
@@ -46,7 +46,7 @@ print(train_data.isnull().sum())
 #cheking for imbalance in our data
 print(train_data.Exited.value_counts()) #There is imbalance hence i will use hybrid which consist both smote and undersampling
 
-train,churn=train_data.drop(columns=['Exited','Surname']),train_
+train,churn=train_data.drop(columns=['Exited','Surname'])
 #scaling our numerical data for our model optimization
 num_data=train.drop(columns=['Gender','Geography','CustomerId','RowNumber'])
 scaler= StandardScaler()
